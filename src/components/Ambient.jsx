@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FINE, REDUCE } from '../motion';
-import { waLink } from '../config';
+import { useWhatsApp } from '../content/store';
 import { WhatsApp } from './icons';
 
 /** Écran d'ouverture : « Avia » apparaît, puis l'écran glisse vers le haut. */
@@ -47,6 +47,7 @@ export function ScrollUI() {
     addEventListener('resize', onScroll);
     return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
+  const waLink = useWhatsApp();
   return (
     <>
       <div className="progress" ref={bar} aria-hidden="true" />

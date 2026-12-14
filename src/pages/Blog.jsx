@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ARTICLES, readTime } from '../data/articles';
+import { readTime } from '../data/articles';
+import { useArticles, useContent } from '../content/store';
 import { Reveal } from '../motion';
 import MiniBox from '../components/MiniBox';
 import PostCard from '../components/PostCard';
 import { Arrow } from '../components/icons';
 
-const CATS = ['Tous', ...new Set(ARTICLES.map(a => a.categorie))];
 const CUBES = [
   { pos: { right: '10%', top: '34%', animationDelay: '-1s' }, box: { s: '84px', bc: '#EFE6D6', rc: '#B8892F', d: '18s' } },
   { pos: { right: '26%', top: '22%', animationDelay: '-3s' }, box: { s: '46px', bc: '#4A1C24', rc: '#D4B47E', d: '13s' } },
@@ -14,10 +14,12 @@ const CUBES = [
 ];
 
 export default function Blog() {
+  const ARTICLES = useArticles(), c = useContent('blog');
+  const CATS = ['Tous', ...new Set(ARTICLES.map(a => a.categorie))];
   const [cat, setCat] = useState('Tous');
   useEffect(() => { document.title = 'Blog · Avia Prestige'; }, []);
   const [first, ...rest] = ARTICLES;
-  const showFirst = cat === 'Tous' || cat === first.categorie;
+  const showFirst = !!first && (cat === 'Tous' || cat === first.categorie);
   const posts = rest.filter(a => cat === 'Tous' || a.categorie === cat);
 
   return (
@@ -28,8 +30,8 @@ export default function Blog() {
         </div>
         <div className="wrap" style={{ position: 'relative' }}>
           <span className="eyebrow">Le journal</span>
-          <h1 className="serif">Le blog <em>Avia</em></h1>
-          <p>Conseils, idées et coulisses de nos coffrets : tout pour offrir avec justesse, aux clients comme aux proches.</p>
+          <h1 className="serif">{c.titre} <em>{c.titreEm}</em></h1>
+          <p>{c.intro}</p>
         </div>
       </section>
       <div className="wrap">
@@ -50,7 +52,7 @@ export default function Blog() {
         )}
         <div className="bgrid">
           {posts.map((a, i) => <PostCard key={a.slug} a={a} delay={(i % 3) * 90} />)}
-          {!showFirst && posts.length === 0 && <p className="empty">Aucun article dans cette catégorie pour le moment.</p>}
+          {posts.length === 0 && !showFirst && <p className="empty">Aucun article dans cette catégorie pour le moment.</p>}
         </div>
       </div>
     </>

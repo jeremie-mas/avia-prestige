@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ARTICLES, readTime } from '../data/articles';
+import { readTime } from '../data/articles';
+import { cleanHtml, useArticles } from '../content/store';
 import { REDUCE, Reveal } from '../motion';
 import SectionLink from '../components/SectionLink';
 import PostCard from '../components/PostCard';
@@ -9,6 +10,7 @@ import NotFound from './NotFound';
 
 export default function Article() {
   const { slug } = useParams();
+  const ARTICLES = useArticles();
   const a = ARTICLES.find(x => x.slug === slug);
   const cover = useRef(null);
   const [copied, setCopied] = useState(false);
@@ -50,7 +52,7 @@ export default function Article() {
           <figure className="cover" style={{ marginTop: 0 }}><img ref={cover} src={a.image} alt={a.alt} /></figure>
         </div>
         <div className="art-body">
-          <div className="prose" dangerouslySetInnerHTML={{ __html: a.contenu }} />
+          <div className="prose" dangerouslySetInnerHTML={{ __html: cleanHtml(a.contenu) }} />
           <div className="share">
             <span>Partager :</span>
             <a href={'https://wa.me/?text=' + encodeURIComponent(a.titre + ' ' + url)} target="_blank" rel="noopener">WhatsApp</a>

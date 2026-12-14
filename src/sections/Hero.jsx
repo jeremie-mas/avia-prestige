@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { PHOTOS } from '../data/articles';
+import { useContent } from '../content/store';
 import { REDUCE, splitHero } from '../motion';
 import SectionLink from '../components/SectionLink';
 import MiniBox from '../components/MiniBox';
@@ -12,6 +12,7 @@ const MINIS = [
 ];
 
 export default function Hero() {
+  const c = useContent('hero');
   const hero = useRef(null), img = useRef(null), wrap = useRef(null), canvas = useRef(null), minis = useRef(null);
 
   // profondeur à la souris, parallaxe au défilement, poussière dorée
@@ -61,23 +62,21 @@ export default function Hero() {
 
   return (
     <section className="hero" id="accueil" ref={hero}>
-      <img ref={img} src={PHOTOS.hero} alt="Coffret noir habillé d’un ruban de satin champagne" />
+      <img ref={img} src={c.image} alt={c.alt} />
       <canvas id="dust" ref={canvas} aria-hidden="true" />
       <div className="minis" ref={minis} aria-hidden="true">
         {MINIS.map((m, i) => <div className="mw" style={m.pos} key={i}><MiniBox {...m.box} /></div>)}
       </div>
       <div className="wrap" ref={wrap}>
-        <span className="eyebrow" style={{ color: 'var(--gold)' }}>Coffrets cadeaux prestige</span>
-        <h1 className="serif">{splitHero(<>Le cadeau qui <em>fait la différence.</em></>)}</h1>
-        <p>Avia Prestige compose des coffrets cadeaux sur-mesure pour les entreprises et les particuliers : produits choisis un par un, emballage fait main, message personnalisé.</p>
+        <span className="eyebrow" style={{ color: 'var(--gold)' }}>{c.eyebrow}</span>
+        <h1 className="serif">{splitHero(<>{c.titre} <em>{c.titreEm}</em></>)}</h1>
+        <p>{c.texte}</p>
         <div className="cta">
           <SectionLink to="collections" className="btn btn-gold">Découvrir les collections <Arrow /></SectionLink>
           <SectionLink to="configurateur" className="btn btn-ghost">Composer mon coffret</SectionLink>
         </div>
         <div className="facts">
-          <div><strong>100 % personnalisable</strong><span>Logo, couleurs, message</span></div>
-          <div><strong>Particuliers &amp; entreprises</strong><span>Du coffret unique aux grandes commandes</span></div>
-          <div><strong>Réponse rapide</strong><span>Directement sur WhatsApp</span></div>
+          {c.atouts.map((f, i) => <div key={i}><strong>{f.titre}</strong><span>{f.texte}</span></div>)}
         </div>
       </div>
     </section>

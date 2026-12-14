@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { REDUCE, Title } from '../motion';
+import { useContent } from '../content/store';
 import Box3D from '../components/Box3D';
 import MiniBox from '../components/MiniBox';
 
-const STEPS = [
-  ['Sélection', 'Chaque produit est choisi pour une composition harmonieuse.'],
-  ['Emballage fait main', 'Papier, ruban et nœud, posés à la main.'],
-  ['Votre signature', 'Votre logo, vos couleurs, votre message.'],
-  ['Prêt à offrir', 'Un interlocuteur unique jusqu’à la remise des coffrets.'],
-];
 const ITEMS = [
   { s: '54px', bc: '#4A1C24', rc: '#D4B47E', d: '9s' },
   { s: '40px', bc: '#17130F', rc: '#D4B47E', d: '7s' },
@@ -19,6 +14,7 @@ const ease = x => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
 /** Scène pilotée par le défilement : le coffret tourne, s'ouvre, les produits en sortent. */
 export default function Story() {
+  const c = useContent('savoirFaire');
   const section = useRef(null), box = useRef(null), lid = useRef(null), stage = useRef(null), bar = useRef(null), items = useRef([]);
   const [step, setStep] = useState(0);
 
@@ -52,9 +48,9 @@ export default function Story() {
         <div className="wrap story-grid">
           <div className="story-text">
             <span className="eyebrow">03 / Savoir-faire</span>
-            <Title style={{ margin: '16px 0 36px' }}>Un coffret,<br /><em>pièce par pièce</em></Title>
+            <Title style={{ margin: '16px 0 36px' }}>{c.titre}<br /><em>{c.titreEm}</em></Title>
             <ol className="story-steps">
-              {STEPS.map(([s, t], i) => <li key={s} className={i === step ? 'on' : undefined}><strong>{s}</strong><span>{t}</span></li>)}
+              {c.etapes.slice(0, 4).map((e, i) => <li key={i} className={i === step ? 'on' : undefined}><strong>{e.titre}</strong><span>{e.texte}</span></li>)}
             </ol>
           </div>
           <div className="story-stage" ref={stage} aria-hidden="true">

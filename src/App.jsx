@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -7,6 +7,8 @@ import Home from './pages/Home';
 import Blog from './pages/Blog';
 import Article from './pages/Article';
 import NotFound from './pages/NotFound';
+
+const Admin = lazy(() => import('./admin/Admin'));
 
 /** Remonte en haut à chaque page, ou défile jusqu'à la section demandée (#id). */
 function ScrollManager() {
@@ -36,6 +38,10 @@ function Layout() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) {
+    return <Suspense fallback={null}><Admin /></Suspense>;
+  }
   return (
     <>
       <Intro />

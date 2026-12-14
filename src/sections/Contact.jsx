@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { CITY, PHONE_LABEL, waLink } from '../config';
+import { useContent, useWhatsApp } from '../content/store';
 import { Reveal, Title } from '../motion';
 import { Arrow, Pin, WhatsApp } from '../components/icons';
-
-const COLLECTIONS = ['Je souhaite être conseillé(e)', 'Corporate', 'Prestige', 'Événementielle', 'Personnalisée', 'Coffret à thème'];
 
 function validate(f) {
   const e = {};
@@ -15,6 +13,7 @@ function validate(f) {
 
 /** Formulaire de devis : prépare un message WhatsApp, rien n'est envoyé sans l'accord du client. */
 export default function Contact() {
+  const c = useContent('contact'), g = useContent('general'), waLink = useWhatsApp();
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
 
@@ -52,13 +51,13 @@ export default function Contact() {
       <div className="wrap cgrid">
         <Reveal>
           <span className="eyebrow">08 / Contact &amp; devis</span>
-          <Title style={{ marginTop: 16 }}>Parlons de<br /><em>votre projet</em></Title>
-          <p style={{ color: 'var(--muted)', margin: '24px 0 0' }}>Une occasion à célébrer, un partenariat à valoriser, une envie d’offrir ? Imaginons ensemble le coffret qui fera la différence.</p>
+          <Title style={{ marginTop: 16 }}>{c.titre}<br /><em>{c.titreEm}</em></Title>
+          <p style={{ color: 'var(--muted)', margin: '24px 0 0' }}>{c.intro}</p>
           <a className="wa" href={waLink()} target="_blank" rel="noopener">
             <span className="ic"><WhatsApp size={24} dot={false} /></span>
-            <span><strong>Échangeons sur WhatsApp</strong><small>{PHONE_LABEL}</small></span>
+            <span><strong>Échangeons sur WhatsApp</strong><small>{g.phoneLabel}</small></span>
           </a>
-          <p style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '20px 0 0', color: 'var(--muted)' }}><Pin />{CITY}</p>
+          <p style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '20px 0 0', color: 'var(--muted)' }}><Pin />{g.city}</p>
         </Reveal>
         <Reveal as="form" noValidate onSubmit={submit}>
           {field('nom', 'Nom et prénom *', { type: 'text', autoComplete: 'name', required: true })}
@@ -66,7 +65,7 @@ export default function Contact() {
           {field('email', 'Adresse e-mail', { type: 'email', autoComplete: 'email' })}
           {field('tel', 'Téléphone *', { type: 'tel', autoComplete: 'tel', required: true })}
           <label>Collection
-            <select name="collection">{COLLECTIONS.map(c => <option key={c}>{c}</option>)}</select>
+            <select name="collection">{c.options.map(o => <option key={o}>{o}</option>)}</select>
           </label>
           {field('quantite', 'Quantité & budget', { type: 'text', placeholder: 'ex. 20 coffrets, budget par coffret' })}
           <label className="full">Description du besoin<textarea name="besoin" rows={4} /></label>

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { NAV, PHONE_LABEL } from '../config';
+import { NAV } from '../config';
+import { useContent } from '../content/store';
 import SectionLink from './SectionLink';
 
 const MOBILE = [['collections', 'Collections'], ['themes', 'Coffrets à thème'], ['configurateur', 'Configurateur 3D'], ['sur-mesure', 'Sur-mesure'], ['faq', 'Questions fréquentes'], ['/blog', 'Blog'], ['contact', 'Contact & devis']];
 
 export default function Header() {
   const { pathname } = useLocation();
+  const { phoneLabel } = useContent('general');
   const home = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(null);
@@ -56,7 +58,7 @@ export default function Header() {
         {MOBILE.map(([to, label], i) => (
           <SectionLink key={to} to={to} onClick={() => setOpen(false)} style={{ transitionDelay: open ? 0.25 + i * 0.06 + 's' : '0s' }}>{label}</SectionLink>
         ))}
-        <small>WhatsApp · {PHONE_LABEL}</small>
+        <small>WhatsApp · {phoneLabel}</small>
       </nav>
     </>
   );
