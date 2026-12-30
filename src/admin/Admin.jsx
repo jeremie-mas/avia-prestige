@@ -33,17 +33,17 @@ const SECTIONS = [
   { key: 'bandeau', label: 'Bandeau défilant', group: 'Accueil', desc: 'Les mots qui défilent sous l’en-tête.', fields: [
     { k: 'mots', label: 'Mots', type: 'strings' },
   ] },
-  { key: 'collections', label: 'Collections', group: 'Accueil', desc: 'Les 4 grandes cartes de collections.', fields: [
+  { key: 'collections', label: 'Collections', group: 'Accueil', desc: 'Les 6 grandes cartes de collections.', fields: [
     T, TE, INTRO,
-    { k: 'cartes', label: 'Les 4 collections', hint: 'La 4e carte mène à la section Sur-mesure.', type: 'items', fixed: true, title: c => c.titre,
+    { k: 'cartes', label: 'Les 6 collections', hint: 'Les cartes 4 et 5 mènent à la vitrine, la 6e à la section Sur-mesure.', type: 'items', fixed: true, title: c => c.titre,
       fields: [{ k: 'tag', label: 'Étiquette' }, { k: 'titre', label: 'Nom' }, { k: 'texte', label: 'Texte', type: 'area', rows: 2 }, { k: 'image', label: 'Photo', type: 'image' }] },
   ] },
-  { key: 'themes', label: 'Coffrets à thème', group: 'Accueil', desc: 'Le carrousel 3D des coffrets.', fields: [
+  { key: 'themes', label: 'Formes & paniers', group: 'Accueil', desc: 'La vitrine animée : box de toutes formes et paniers.', fields: [
     T, TE, INTRO,
-    { k: 'coffrets', label: 'Coffrets du carrousel', hint: 'Entre 3 et 10 coffrets. Sans photo, une icône de cadeau s’affiche.', type: 'items', min: 3, max: 10, title: c => c.titre,
-      blank: { tag: '', titre: 'Nouveau coffret', texte: '', prix: 'Prix sur devis', image: '', alt: '' },
-      fields: [{ k: 'tag', label: 'Étiquette' }, { k: 'titre', label: 'Nom' }, { k: 'texte', label: 'Texte', type: 'area', rows: 2 }, { k: 'prix', label: 'Prix', placeholder: 'Prix sur devis' }, { k: 'image', label: 'Photo', type: 'image' }, { k: 'alt', label: 'Description de la photo' }] },
-    { k: 'formats', label: 'Les 3 encadrés sous le carrousel', type: 'items', fixed: true, fields: TT, title: f => f.titre },
+    { k: 'coffrets', label: 'Modèles de la vitrine', hint: 'Entre 3 et 10 modèles. Le fond de la section prend la couleur du modèle affiché. Pour un bel effet, utilisez une photo détourée (PNG à fond transparent).', type: 'items', min: 3, max: 10, title: c => c.titre,
+      blank: { tag: '', titre: 'Nouveau modèle', texte: '', couleur: '#2B2724', prix: 'Prix sur devis', image: '', alt: '' },
+      fields: [{ k: 'tag', label: 'Forme (bouton)' }, { k: 'titre', label: 'Nom' }, { k: 'texte', label: 'Texte', type: 'area', rows: 2 }, { k: 'couleur', label: 'Couleur du fond (plutôt foncée)', type: 'color' }, { k: 'prix', label: 'Prix', placeholder: 'Prix sur devis' }, { k: 'image', label: 'Photo', type: 'image' }, { k: 'alt', label: 'Description de la photo' }] },
+    { k: 'formats', label: 'Les 3 encadrés sous la vitrine', type: 'items', fixed: true, fields: TT, title: f => f.titre },
   ] },
   { key: 'savoirFaire', label: 'Savoir-faire', group: 'Accueil', desc: 'La scène où le coffret s’ouvre au défilement.', fields: [
     T, TE,

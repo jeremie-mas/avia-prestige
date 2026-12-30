@@ -1,12 +1,24 @@
 /* Articles du blog Avia Prestige.
    Pour ajouter un article : copiez un bloc { ... } et changez slug, titre, catégorie, image, résumé et contenu. */
-export const IMG = 'https://giftbox0.lovable.app/__l5e/assets-v1/';
+/* Photos libres de droits, stockées dans public/photos (sources : CREDITS-PHOTOS.md). */
 export const PHOTOS = {
-  corporate: IMG + 'be798f16-c731-44b7-9256-58d46eea3ca2/maison-corporate.jpg',
-  prestige: IMG + '00959b93-53b5-4a35-8801-b683abce292e/maison-prestige.jpg',
-  celebration: IMG + '5c5ec679-628f-4d27-8486-4b014d81eab0/maison-celebration.jpg',
-  atelier: IMG + '2fe9466b-bcaf-4c03-9ee8-9c1d361807bf/maison-atelier.jpg',
-  hero: IMG + '0b915c68-ee70-451a-8242-b09944a6fda2/maison-hero.jpg'
+  hero: '/photos/hero.webp',
+  corporate: '/photos/corporate.webp',
+  prestige: '/photos/prestige.webp',
+  celebration: '/photos/celebration.webp',
+  atelier: '/photos/atelier.webp',
+  panierGourmand: '/photos/panier-gourmand.webp',
+  panierFruits: '/photos/panier-fruits.webp',
+  panierEmballe: '/photos/panier-emballe.webp',
+  corbeille: '/photos/corbeille.webp',
+  roses: '/photos/roses.webp',
+  octogonales: '/photos/octogonales.webp',
+  entrepriseSerie: '/photos/entreprise-serie.webp',
+  finAnnee: '/photos/fin-annee.webp',
+  personnaliser: '/photos/personnaliser.webp',
+  emballage: '/photos/emballage.webp',
+  carte: '/photos/carte.webp',
+  coeurRoses: '/photos/coeur-roses.webp',
 };
 
 export const ARTICLES = [
@@ -14,8 +26,8 @@ export const ARTICLES = [
     slug: 'choisir-cadeau-entreprise',
     titre: 'Comment choisir un cadeau d’entreprise qui marque les esprits',
     categorie: 'Conseils',
-    image: PHOTOS.corporate,
-    alt: 'Coffret noir avec carnet, stylo et flasque',
+    image: PHOTOS.entrepriseSerie,
+    alt: 'Rangée de sacs cadeaux bruns étiquetés et noués',
     resume: 'Clients, partenaires, collaborateurs : cinq questions à se poser avant de choisir, pour un cadeau qui renforce vraiment la relation.',
     contenu: `
 <p class="lead">Un cadeau d’entreprise réussi ne se mesure pas à son prix. Il se mesure à ce qu’il dit de la relation : de l’attention, de la reconnaissance, et le soin que vous y avez mis.</p>
@@ -35,8 +47,8 @@ export const ARTICLES = [
     slug: 'cadeaux-fin-annee-calendrier',
     titre: 'Cadeaux de fin d’année : bien s’organiser pour ne rien laisser au hasard',
     categorie: 'Entreprises',
-    image: PHOTOS.celebration,
-    alt: 'Coffrets ivoire et rubans',
+    image: PHOTOS.finAnnee,
+    alt: 'Mains nouant un cadeau près d’une guirlande lumineuse',
     resume: 'La fin d’année arrive toujours plus vite que prévu. Voici un déroulé simple pour préparer vos coffrets sereinement.',
     contenu: `
 <p class="lead">Les cadeaux de fin d’année sont un moment fort pour remercier vos clients et vos équipes. Pour qu’ils arrivent à temps et soient à la hauteur, mieux vaut s’y prendre tôt.</p>
@@ -54,8 +66,8 @@ export const ARTICLES = [
     slug: 'personnaliser-coffret-marque',
     titre: 'Personnaliser un coffret à l’image de votre marque',
     categorie: 'Personnalisation',
-    image: PHOTOS.atelier,
-    alt: 'Mains nouant un ruban autour d’un coffret',
+    image: PHOTOS.personnaliser,
+    alt: 'Mains tenant une box au ruban bordeaux près d’enveloppes',
     resume: 'Logo, couleurs, ruban, carte : tous les détails qui transforment un joli coffret en cadeau signé par votre entreprise.',
     contenu: `
 <p class="lead">Un coffret personnalisé prolonge votre image de marque jusque dans les mains de vos clients. La clé : de la cohérence, et de la retenue.</p>
@@ -73,8 +85,8 @@ export const ARTICLES = [
     slug: 'art-de-l-emballage',
     titre: 'L’art de l’emballage : pourquoi la présentation compte autant que le contenu',
     categorie: 'Savoir-faire',
-    image: PHOTOS.hero,
-    alt: 'Coffret noir habillé d’un ruban de satin champagne',
+    image: PHOTOS.emballage,
+    alt: 'Table d’emballage avec ruban, papier et cadeaux',
     resume: 'Avant même d’être ouvert, un cadeau parle déjà. Plongée dans les gestes qui font la différence.',
     contenu: `
 <p class="lead">On ne découvre un cadeau qu’une seule fois. Ce premier regard, avant l’ouverture, crée l’émotion : c’est tout le rôle de l’emballage.</p>
@@ -92,8 +104,8 @@ export const ARTICLES = [
     slug: 'que-mettre-coffret-gourmand',
     titre: 'Que mettre dans un coffret gourmand ?',
     categorie: 'Idées cadeaux',
-    image: PHOTOS.prestige,
-    alt: 'Composition gourmande dans un coffret ivoire',
+    image: PHOTOS.panierGourmand,
+    alt: 'Panier en bois garni de douceurs et de fleurs',
     resume: 'Sucré, salé, boissons : nos repères pour composer un coffret équilibré qui plaira au plus grand nombre.',
     contenu: `
 <p class="lead">Le coffret gourmand plaît à presque tout le monde. Pour qu’il soit réussi, tout est question d’équilibre entre les saveurs, les formats et la présentation.</p>
@@ -109,8 +121,8 @@ export const ARTICLES = [
     slug: 'rediger-message-cadeau',
     titre: 'Bien rédiger le message qui accompagne un cadeau',
     categorie: 'Conseils',
-    image: PHOTOS.celebration,
-    alt: 'Coffrets ivoire et rubans dorés',
+    image: PHOTOS.carte,
+    alt: 'Carte blanche, stylo doré et ruban de satin',
     resume: 'Quelques lignes suffisent, à condition qu’elles soient sincères. Nos conseils et exemples pour trouver les bons mots.',
     contenu: `
 <p class="lead">La carte est souvent ce que l’on garde d’un cadeau. Quelques mots bien choisis lui donnent tout son sens.</p>

@@ -4,7 +4,7 @@ import { NAV } from '../config';
 import { useContent } from '../content/store';
 import SectionLink from './SectionLink';
 
-const MOBILE = [['collections', 'Collections'], ['themes', 'Coffrets à thème'], ['configurateur', 'Configurateur 3D'], ['sur-mesure', 'Sur-mesure'], ['faq', 'Questions fréquentes'], ['/blog', 'Blog'], ['contact', 'Contact & devis']];
+const MOBILE = [['collections', 'Collections'], ['themes', 'Formes & paniers'], ['configurateur', 'Configurateur 3D'], ['sur-mesure', 'Sur-mesure'], ['faq', 'Questions fréquentes'], ['/blog', 'Blog'], ['contact', 'Contact & devis']];
 
 export default function Header() {
   const { pathname } = useLocation();

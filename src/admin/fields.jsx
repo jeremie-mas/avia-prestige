@@ -49,7 +49,7 @@ export const move = (arr, i, d) => {
 
 const slugify = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** Réduit la photo (2000 px max) et la convertit en JPEG avant l'envoi. */
+/** Réduit la photo (2000 px max) et la convertit avant l'envoi (WebP si elle peut être transparente, sinon JPEG). */
 async function shrink(file) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
   const bmp = await createImageBitmap(file);
@@ -57,15 +57,14 @@ async function shrink(file) {
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
   ctx.drawImage(bmp, 0, 0, c.width, c.height);
-  return new Promise(res => c.toBlob(b => res(b || file), 'image/jpeg', 0.85));
+  return new Promise(res => c.toBlob(b => res(b || file), file.type === 'image/jpeg' ? 'image/jpeg' : 'image/webp', 0.85));
 }
 
 export async function uploadImage(file) {
   const blob = await shrink(file);
   const base = slugify(file.name.replace(/\.[^.]+$/, '')) || 'photo';
-  const path = `${Date.now()}-${base}.${blob.type === 'image/jpeg' ? 'jpg' : file.name.split('.').pop()}`;
+  const path = `${Date.now()}-${base}.${{ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[blob.type] || file.name.split('.').pop()}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
   if (error) throw error;
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
@@ -169,6 +168,7 @@ export function Items({ label, hint, value = [], onChange, fields, fixed, min = 
 export function Field({ fd, value, onChange, demo }) {
   switch (fd.type) {
     case 'area': return <Text label={fd.label} hint={fd.hint} area rows={fd.rows} value={value} onChange={onChange} />;
+    case 'color': return <Text label={fd.label} hint={fd.hint} type="color" value={value || '#2B2724'} onChange={onChange} />;
     case 'image': return <ImageField label={fd.label} value={value} onChange={onChange} demo={demo} />;
     case 'strings': return <Strings label={fd.label} hint={fd.hint} value={value} onChange={onChange} />;
     case 'items': return <Items {...fd} value={value} onChange={onChange} demo={demo} />;

@@ -3,7 +3,7 @@
 /* Liens du menu : un id = section de l'accueil, un chemin = page. */
 export const NAV = [
   ['collections', 'Collections'],
-  ['themes', 'Coffrets à thème'],
+  ['themes', 'Formes & paniers'],
   ['configurateur', 'Configurateur 3D'],
   ['sur-mesure', 'Sur-mesure'],
   ['/blog', 'Blog'],

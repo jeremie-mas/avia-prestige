@@ -12,8 +12,8 @@ export function Marquee() {
   );
 }
 
-/* Mise en page : 4 cartes (la 4e mène au sur-mesure). */
-const LAYOUT = [['c1', 'contact'], ['c2', 'contact'], ['c3', 'contact'], ['c4', 'sur-mesure']];
+/* Mise en page : 6 cartes (la 6e mène au sur-mesure). */
+const LAYOUT = [['c1', 'contact'], ['c2', 'contact'], ['c3', 'contact'], ['c5', 'themes'], ['c6', 'themes'], ['c4', 'sur-mesure']];
 
 export default function Collections() {
   const s = useContent('collections');
@@ -25,9 +25,9 @@ export default function Collections() {
           <p>{s.intro}</p>
         </Reveal>
         <div className="bento">
-          {s.cartes.slice(0, 4).map((c, i) => (
+          {s.cartes.slice(0, 6).map((c, i) => (
             <Reveal as={SectionLink} to={LAYOUT[i][1]} key={i} className={'card ' + LAYOUT[i][0]} tilt={9} delay={(i + 1) % 4 * 80}>
-              <img loading="lazy" decoding="async" src={c.image} alt={'Coffret de la collection ' + c.titre} />
+              <img loading="lazy" decoding="async" src={c.image} alt={'Collection ' + c.titre} />
               <span className="tag">{c.tag}</span>
               <span className="go"><Arrow /></span>
               <h3 className="serif">{c.titre}</h3>

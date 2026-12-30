@@ -26,7 +26,7 @@ export default function Footer() {
               <Social label="LinkedIn" href={g.linkedin}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></Social>
             </div>
           </div>
-          <div><h4>Coffrets</h4><List items={[['collections', 'Collections'], ['themes', 'Coffrets à thème'], ['sur-mesure', 'Sur-mesure'], ['configurateur', 'Configurateur 3D']]} /></div>
+          <div><h4>Coffrets</h4><List items={[['collections', 'Collections'], ['themes', 'Formes & paniers'], ['sur-mesure', 'Sur-mesure'], ['configurateur', 'Configurateur 3D']]} /></div>
           <div><h4>Infos</h4><List items={[['savoir-faire', 'Savoir-faire'], ['etapes', 'Comment ça se passe'], ['faq', 'Questions fréquentes'], ['/blog', 'Blog']]} /></div>
           <div><h4>Contact</h4>
             <ul>

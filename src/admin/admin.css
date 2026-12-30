@@ -132,3 +132,5 @@
   .thumb{width:100%}
   .arow{flex-wrap:wrap}
 }
+
+.adm input[type=color]{height:44px;padding:4px;cursor:pointer}
